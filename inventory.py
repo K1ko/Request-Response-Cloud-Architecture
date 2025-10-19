@@ -6,7 +6,7 @@ app = Flask(__name__)
 def reserve_items():
     data = request.get_json()
     items = data.get("items", [])
-    print(f"[Inventory] Reserving items: {items}")
+    #print(f"[Inventory] Reserving items: {items}")
 
     # jednoduchá kontrola dostupnosti
     for item in items:

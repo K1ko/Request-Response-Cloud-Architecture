@@ -12,9 +12,8 @@ def create_order():
     data = request.get_json()
     items = data.get("items", [])
     user = data.get("user")
-    amount = data.get("amount", 0)
 
-    print(f"[Order] New order for {user}: {items}, total {amount}€")
+    #print(f"[Order] New order for {user}: {items}, total {price}€")
 
     # 1️⃣ Rezervácia v sklade
     inv_resp = requests.post(INVENTORY_URL, json={"items": items})
@@ -22,7 +21,7 @@ def create_order():
         return jsonify({"status": "failed", "step": "inventory", "details": inv_resp.json()}), 400
 
     # 2️⃣ Platba
-    pay_resp = requests.post(PAYMENT_URL, json={"amount": amount})
+    pay_resp = requests.post(PAYMENT_URL, json={"items": items})
     if pay_resp.status_code != 200:
         # voliteľne: uvoľniť sklad
         return jsonify({"status": "failed", "step": "payment", "details": pay_resp.json()}), 400
@@ -35,7 +34,6 @@ def create_order():
         "order": {
             "user": user,
             "items": items,
-            "amount": amount,
             "inventory": inv_resp.json(),
             "payment": pay_resp.json()
         }
