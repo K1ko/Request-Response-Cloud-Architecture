@@ -1,0 +1,32 @@
+services:
+  inventory-service:
+    build:
+      context: .
+      dockerfile: inventory/Dockerfile
+    ports:
+      - "5001:5001"
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: payment/Dockerfile
+    ports:
+      - "5002:5002"
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: notification/Dockerfile
+    ports:
+      - "5003:5003"
+
+  order-service:
+    build:
+      context: .
+      dockerfile: order/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - INVENTORY_URL=http://inventory-service:5001/inventory/reserve
+      - PAYMENT_URL=http://payment-service:5002/payments
+      - NOTIFY_URL=http://notification-service:5003/notify

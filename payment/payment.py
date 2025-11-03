@@ -15,6 +15,7 @@ def process_payment():
         total_price += price
     #print(f"[Payment] Processing payment: {total_price}€")
     print(f"[Payment] Processing payment: {total_price}€")
+    time.sleep(2)
     # simulujeme dlhšie spracovanie
     #time.sleep(2)
 
@@ -23,5 +24,9 @@ def process_payment():
 
     return jsonify({"status": "success", "transaction_id": random.randint(1000,9999)})
 
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "healthy"}), 200
+
 if __name__ == "__main__":
-    app.run(port=5002)
+    app.run(host='0.0.0.0', port=5002, debug=False)
